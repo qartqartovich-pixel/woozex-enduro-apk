@@ -1,0 +1,53 @@
+{
+  "name": "woozex-enduro",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "description": "Woozex Enduro 3D off-road game with mountain missions, procedural audio, garage and Android/Windows build workflows",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "android:apk": "npm run build && cap sync android && cap open android",
+    "electron:dev": "vite --host 127.0.0.1 & electron electron/main.cjs",
+    "electron:build": "npm run build && electron-builder --win nsis",
+    "android:init": "cap add android",
+    "android:debug": "npm run build && cap sync android && cd android && ./gradlew assembleDebug",
+    "validate": "node scripts/validate.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.2.2"
+  },
+  "build": {
+    "appId": "com.woozex.enduro",
+    "productName": "Woozex Enduro",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
